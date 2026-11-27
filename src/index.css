@@ -51,11 +51,19 @@
   .section-header {
     @apply text-primary-green text-3xl lg:text-5xl;
   }
-  .hero-btn::before {
-    @apply bg-primary-green -left-15 top-12 w-35 h-35 transition-all duration-300 -z-4 rounded-[50%] absolute content-[''];
+  .hero-btn::before,
+  .header-btn::before {
+    @apply bg-primary-green -left-15 top-12 w-35 h-35  transition-all duration-300 -z-4 rounded-[50%] absolute content-[''];
   }
-  .hero-btn:hover::before {
+  .hero-btn:hover::before,
+  .header-btn:hover::before {
     @apply -left-1 -top-10;
+  }
+  .header-btn::before {
+    @apply bg-white w-42 h-42 -left-20;
+  }
+  .header-btn:hover::before {
+    @apply -top-15;
   }
   .visit-btn:hover svg {
     @apply -translate-y-2 translate-x-2;
@@ -63,17 +71,17 @@
 }
 
 .hamburger-cont .line {
-  transition: 0.5s;
+  transition:
+    transform 0.5s,
+    opacity 0.5s;
+  transform-box: fill-box;
   transform-origin: center;
 }
-.hamburger-cont[aria-expanded="true"] :is(.top, .bottom) {
-  y: 45;
-}
 .hamburger-cont[aria-expanded="true"] .top {
-  transform: rotate(45deg);
+  transform: translateY(25px) rotate(45deg);
 }
 .hamburger-cont[aria-expanded="true"] .bottom {
-  transform: rotate(-45deg);
+  transform: translateY(-25px) rotate(-45deg);
 }
 .hamburger-cont[aria-expanded="true"] .middle {
   opacity: 0;

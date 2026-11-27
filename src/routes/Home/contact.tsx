@@ -1,4 +1,4 @@
-import { useSectionNav } from "../../context/sectionNav";
+import { useSectionNav } from "../../hooks/useSectionNav";
 import { motion } from "motion/react";
 import { display } from "../../lib/motionOneVariants";
 
@@ -21,14 +21,14 @@ const Contact = () => {
         sectionRefs.current.contact = el;
       }}
       id='contact'
-      className='mt-16 lg:mt-30 min-h-[60vh]'
+      className='mt-20 lg:mt-35 min-h-[65vh]'
     >
       <h2 className='section-header'>Contact</h2>
       <h3 className='text-2xl pt-6'>Let’s get in touch!</h3>
 
       <div className='flex gap-6 justify-center my-10 lg:justify-start '>
         <a
-          href='https://www.linkedin.com/in/ose-simeon/'
+          href='https://www.linkedin.com/in/simeon-elebesunu/'
           target='_blank'
           rel='noopener noreferrer'
         >
@@ -59,7 +59,7 @@ const Contact = () => {
       <div className='flex flex-col gap-4 lg:flex-row'>
         <div className='flex flex-col gap-2 lg:flex-row'>
           <EmailIcon />
-          <p>elebesunusimeon@gmail.com</p>
+          <p>simeonelebesunu@gmail.com</p>
         </div>
         <div className='flex flex-col gap-2 lg:flex-row'>
           <PhoneIcon />

@@ -1,9 +1,10 @@
 import { motion } from "motion/react";
-import { useSectionNav } from "../../context/sectionNav";
+import { useSectionNav } from "../../hooks/useSectionNav";
 
 import { display } from "../../lib/motionOneVariants";
-import cnLogo from "@/assets/Images/cn-192.jpg";
-import SpotlightCard from "../../lib/ReactBits/SpotlightCard";
+import ExperienceCard from "../../components/ui/experienceCard";
+import ParkGuardLogo from "../../assets/Images/parkguard-logo.svg";
+import FlowStationLogo from "../../assets/Images/flowstation-logo.png";
 
 const Experience = () => {
   const { sectionRefs } = useSectionNav();
@@ -13,7 +14,7 @@ const Experience = () => {
       initial='hidden'
       whileInView='visible'
       viewport={{ amount: 0.3 }}
-      className='min-h-[80vh] pt-20 lg:pt-25 '
+      className='min-h-screen pt-20 lg:pt-25 mt-10 '
       id='experience'
       ref={(el) => {
         sectionRefs.current.experience = el;
@@ -22,28 +23,22 @@ const Experience = () => {
       <h2 className='section-header'>Experience</h2>
 
       {/* experience card starts */}
-      <SpotlightCard className='bg-neutral-100 mt-10 rounded-xl divide-y-2 divide-gray-border border-1 lg:w-[50rem] lg:mx-auto py-4 px-6 border-gray-border '>
-        <div className='flex lg:justify-between flex-col gap-3 pb-3 lg:flex-row lg:items-center'>
-          <div className='flex items-center gap-4'>
-            <img className='rounded-sm' src={cnLogo} alt='connote logo' />
-            <div>
-              <h3 className='text-xl font-neue-montreal-medium'>
-                Founder & Software Developer
-              </h3>
-              <p className='text-neutral-gray text-sm'>ConNote</p>
-            </div>
-          </div>
-          <div className='py-1.5 px-3 w-fit bg-neutral-200 rounded-sm border-1 border-gray-border'>
-            2025 - Present
-          </div>
-        </div>
-        <p className='pt-2'>
-          I Founded and built Connote, a SaaS platform providing essential
-          student utilities such as unit converters and an AI-powered PDF
-          summarization tool. Designed and developed the full frontend and
-          backend (firebase).
-        </p>
-      </SpotlightCard>
+      <div className='flex flex-col gap-10 mt-10'>
+        <ExperienceCard
+          role='Founder & Software Developer'
+          name='ParkGuard'
+          timeline='2026-Present'
+          logo={ParkGuardLogo}
+          description='I founded and built ParkGuard, a multi-tenant SaaS platform that replaces paper-based parking operations with a digital system that records each vehicle by its licence plate, and calculates the fee automatically, using a smartphone-based approach'
+        />
+        <ExperienceCard
+          role='Backend developer'
+          name='FlowStation'
+          logo={FlowStationLogo}
+          timeline='2026'
+          description='Designed and built the REST API for a gas station management system called FlowStation, using Node.js, Express, and TypeScript, covering fuel stock, sales, suppliers, attendants, customers, payments, and daily summaries.'
+        />
+      </div>
     </motion.section>
   );
 };

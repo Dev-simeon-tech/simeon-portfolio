@@ -1,5 +1,5 @@
 import { useState } from "react";
-import DownloadIcon from "@/assets/Images/icon_download.svg?react";
+import { Download } from "lucide-react";
 import { Link } from "react-router";
 
 const Header = () => {
@@ -34,9 +34,9 @@ const Header = () => {
       >
         <button
           aria-label='Download CV'
-          className='items-center transition-colors duration-300 hover:bg-white flex justify-center gap-2  lg:w-fit w-full    text-neutral-100 bg-primary-green text-[1rem] px-4 py-3 rounded-[8px]'
+          className='items-center header-btn relative overflow-hidden hover:text-neutral-100 hover:border-transparent transition-colors duration-300 border-white border-2  flex justify-center gap-2  lg:w-fit w-full text-white bg-transparent text-[1rem] px-4 py-3 rounded-full'
         >
-          <DownloadIcon />
+          <Download />
           <p>Download CV</p>
         </button>
       </a>

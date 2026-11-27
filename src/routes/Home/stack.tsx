@@ -1,4 +1,4 @@
-import { useSectionNav } from "../../context/sectionNav";
+import { useSectionNav } from "../../hooks/useSectionNav";
 import { motion } from "motion/react";
 import StackGroup from "../../components/ui/stackGroup";
 import { display } from "../../lib/motionOneVariants";
@@ -7,7 +7,6 @@ import { stackIcons } from "../../utils/stackIcons";
 
 const {
   ReactIcon,
-  ReduxIcon,
   TypeScriptIcon,
   HtmlIcon,
   CSSIcon,
@@ -18,6 +17,14 @@ const {
   GitIcon,
   GithubIcon,
   SassIcon,
+  NextIcon,
+  ReactNativeIcon,
+  ExpressIcon,
+  NodeIcon,
+  SubabaseIcon,
+  PostgresIcon,
+  SqliteIcon,
+  MongodbIcon,
 } = stackIcons;
 
 const frontendStack = [
@@ -28,7 +35,18 @@ const frontendStack = [
   { icon: SassIcon, label: "SASS" },
   { icon: ReactIcon, label: "React" },
   { icon: TypeScriptIcon, label: "TypeScript" },
-  { icon: ReduxIcon, label: "Redux" },
+  { icon: ReactNativeIcon, label: "React Native" },
+];
+
+const backendStack = [
+  { icon: FirebaseIcon, label: "Firebase" },
+  { icon: SubabaseIcon, label: "Supabase" },
+  { icon: NodeIcon, label: "Node.js" },
+];
+const databaseStack = [
+  { icon: PostgresIcon, label: "Postgresql" },
+  { icon: MongodbIcon, label: "MongoDB" },
+  { icon: SqliteIcon, label: "SQlite" },
 ];
 
 const toolStack = [
@@ -60,12 +78,35 @@ const Stack = () => {
             {frontendStack.map(({ icon, label }) => (
               <StackGroup icon={icon} label={label} />
             ))}
+            <StackGroup
+              className='[&_svg]:w-20 [&_svg]:h-17 '
+              icon={NextIcon}
+              label={"Next.js"}
+            />
           </div>
         </div>
 
         <div className='mt-13'>
           <h3 className='text-2xl mb-8'>Backend</h3>
-          <StackGroup label='Firebase' icon={FirebaseIcon} />
+          <div className='mt-8 grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-7'>
+            {backendStack.map(({ icon, label }) => (
+              <StackGroup icon={icon} label={label} />
+            ))}
+            <StackGroup
+              className='[&_span]:bg-white [&_span]:rounded [&_span]:px-2'
+              icon={ExpressIcon}
+              label='Express'
+            />
+          </div>
+        </div>
+
+        <div className='mt-13'>
+          <h3 className='text-2xl mb-8'>Databases</h3>
+          <div className='mt-8 grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-7'>
+            {databaseStack.map(({ icon, label }) => (
+              <StackGroup icon={icon} label={label} />
+            ))}
+          </div>
         </div>
 
         <div className='mt-13'>

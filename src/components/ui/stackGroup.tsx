@@ -1,6 +1,6 @@
 import React from "react";
 
-type StackGropProps = {
+type StackGroupProps = {
   icon: React.FunctionComponent<
     React.SVGProps<SVGSVGElement> & {
       title?: string;
@@ -10,10 +10,17 @@ type StackGropProps = {
     }
   >;
   label: string;
+  className?: string;
 };
-const StackGroup = ({ icon: IconComponent, label }: StackGropProps) => {
+const StackGroup = ({
+  icon: IconComponent,
+  label,
+  className,
+}: StackGroupProps) => {
   return (
-    <div className='flex flex-col lg:w-fit items-center  gap-4'>
+    <div
+      className={`flex flex-col lg:w-fit items-center  gap-4 ${className || ""}`}
+    >
       <span>
         <IconComponent />
       </span>

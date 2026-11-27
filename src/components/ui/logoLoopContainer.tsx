@@ -3,7 +3,6 @@ import { stackIcons } from "../../utils/stackIcons";
 
 const {
   ReactIcon,
-  ReduxIcon,
   TypeScriptIcon,
   NextIcon,
   HtmlIcon,
@@ -15,6 +14,8 @@ const {
   GitIcon,
   GithubIcon,
   SassIcon,
+  SubabaseIcon,
+  NodeIcon,
 } = stackIcons;
 
 const techLogos = [
@@ -80,15 +81,20 @@ const techLogos = [
     href: "https://firebase.google.com",
   },
   {
-    node: <ReduxIcon />,
-    title: "Redux",
-    href: "https://redux.js.org/",
+    node: <SubabaseIcon />,
+    title: "Supabase",
+    href: "https://supabase.com/",
+  },
+  {
+    node: <NodeIcon />,
+    title: "Node.js",
+    href: "https://nodejs.org/",
   },
 ];
 
 const LogoLoopContainer = () => {
   return (
-    <div className='absolute top-150 w-full left-0 h-[12.5rem] overflow-hidden'>
+    <div className='absolute top-155 w-full left-0 h-[12.5rem] overflow-hidden'>
       <LogoLoop
         logos={techLogos}
         speed={120}

@@ -4,43 +4,36 @@ import Navbar from "../../components/ui/navbar";
 import Experience from "./experience";
 import FeaturedProjects from "./featuredProjects";
 import Stack from "./stack";
+import LogoLoopContainer from "../../components/ui/logoLoopContainer";
 import Contact from "./contact";
-
-import boxPattern from "@/assets/Images/Box Pattern.png";
-import LightRays from "../../lib/ReactBits/lightRays";
+import Aurora from "../../components/ui/Aurora";
 
 const Home = () => {
   return (
-    <div className='lg:px-20 px-4 md:px-8 relative'>
-      <Header />
-      <Navbar />
-      <img
-        src={boxPattern}
-        className='-z-20  left-1/2 -translate-x-1/2 lg:top-0 top-25 absolute'
-        alt='box pattern'
-      />
+    <div className='lg:px-20 px-4 md:px-8 relative isolate overflow-x-hidden'>
       <div
-        style={{
-          width: "100%",
-          height: "600px",
-          position: "absolute",
-          right: 0,
-          top: 0,
-          zIndex: -15,
-        }}
+        aria-hidden='true'
+        className='pointer-events-none absolute left-1/2 top-0 -z-10 -translate-x-1/2'
+        style={{ width: "100vw", height: "600px" }}
       >
-        <LightRays
-          raysOrigin='top-right'
-          raysColor='#ffffff'
-          raysSpeed={1.5}
-          lightSpread={1.2}
-          rayLength={1.7}
-          followMouse={false}
-          mouseInfluence={0.1}
-          className='custom-rays'
+        <Aurora
+          colorStops={["#00c878", "#7cff67", "#00c878"]}
+          amplitude={0.9}
+          blend={0.55}
+          speed={2.5}
+          height={0.45}
+          scale={0.9}
+          glow={0.65}
+          brightness={0.75}
+          layers={2}
+          opacity={0.7}
+          mouseInteraction={true}
         />
       </div>
+      <Header />
+      <Navbar />
       <Hero />
+      <LogoLoopContainer />
 
       <Experience />
       <FeaturedProjects />
