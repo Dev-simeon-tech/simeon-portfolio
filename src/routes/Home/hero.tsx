@@ -56,7 +56,7 @@ const Hero = () => {
           <a href='#projects'>
             <button
               aria-label='See projects'
-              className='border-2 hero-btn overflow-hidden  hover:text-neutral-100 transition-colors duration-300 mt-2 border-primary-green hover:border-transparent relative py-3 px-4 w-fit rounded-3xl '
+              className='border-2 hero-btn overflow-hidden lg:hover:text-neutral-100 transition-colors duration-300 mt-2 border-primary-green relative py-3 px-4 w-fit rounded-3xl '
             >
               See Projects
             </button>

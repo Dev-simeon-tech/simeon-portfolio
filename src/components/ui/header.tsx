@@ -5,7 +5,7 @@ import { Link } from "react-router";
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
   return (
-    <header className='flex justify-between items-center pt-8 relative '>
+    <header className='flex justify-between items-center pt-8 relative z-10'>
       <Link to={"/"}>
         <h2 className='text-xl lg:text-2xl'>Simeon Elebesunu</h2>
       </Link>
@@ -27,18 +27,15 @@ const Header = () => {
 
       <a
         className={`${
-          isOpen ? "block " : "hidden"
-        } absolute w-full left-0 lg:w-fit top-20 lg:top-0 lg:block lg:relative `}
-        href="/Simeon's CV.pdf"
+          isOpen ? "flex " : "hidden"
+        } header-btn items-center absolute w-full left-0 lg:w-fit top-20 lg:top-0 lg:relative lg:flex overflow-hidden transition-colors duration-300 border-white border-2 justify-center gap-2 text-white bg-transparent text-[1rem] px-4 py-3 rounded-full`}
+        href={`${import.meta.env.BASE_URL}Simeon's%20CV.pdf`}
         download
+        aria-label='Download CV'
+        onClick={() => setIsOpen(false)}
       >
-        <button
-          aria-label='Download CV'
-          className='items-center header-btn relative overflow-hidden hover:text-neutral-100 hover:border-transparent transition-colors duration-300 border-white border-2  flex justify-center gap-2  lg:w-fit w-full text-white bg-transparent text-[1rem] px-4 py-3 rounded-full'
-        >
-          <Download />
-          <p>Download CV</p>
-        </button>
+        <Download />
+        <p>Download CV</p>
       </a>
     </header>
   );

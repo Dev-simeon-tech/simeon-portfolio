@@ -55,18 +55,24 @@
   .header-btn::before {
     @apply bg-primary-green -left-15 top-12 w-35 h-35  transition-all duration-300 -z-4 rounded-[50%] absolute content-[''];
   }
-  .hero-btn:hover::before,
-  .header-btn:hover::before {
-    @apply -left-1 -top-10;
-  }
   .header-btn::before {
     @apply bg-white w-42 h-42 -left-20;
   }
-  .header-btn:hover::before {
-    @apply -top-15;
-  }
   .visit-btn:hover svg {
     @apply -translate-y-2 translate-x-2;
+  }
+}
+
+@media (min-width: 64rem) and (hover: hover) {
+  .hero-btn:hover,
+  .header-btn:hover {
+    @apply text-neutral-100 border-transparent;
+  }
+  .hero-btn:hover::before {
+    @apply -left-2 -top-10;
+  }
+  .header-btn:hover::before {
+    @apply -top-15 -left-1;
   }
 }
 
