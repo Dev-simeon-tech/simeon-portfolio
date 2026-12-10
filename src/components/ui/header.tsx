@@ -29,7 +29,7 @@ const Header = () => {
         className={`${
           isOpen ? "flex " : "hidden"
         } header-btn items-center absolute w-full left-0 lg:w-fit top-20 lg:top-0 lg:relative lg:flex overflow-hidden transition-colors duration-300 border-white border-2 justify-center gap-2 text-white bg-transparent text-[1rem] px-4 py-3 rounded-full`}
-        href={`${import.meta.env.BASE_URL}Simeon's%20CV.pdf`}
+        href={`${import.meta.env.BASE_URL}Simeon-CV.pdf`}
         download
         aria-label='Download CV'
         onClick={() => setIsOpen(false)}
